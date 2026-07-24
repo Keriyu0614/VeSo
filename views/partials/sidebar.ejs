@@ -1,0 +1,73 @@
+<!-- views/partials/sidebar.ejs -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <i class="bi bi-ticket-perforated-fill me-2 text-warning"></i>
+        <span class="fw-bold">Vé Số Manager</span>
+    </div>
+
+    <nav class="sidebar-nav">
+        <!-- Dashboard -->
+        <a href="/dashboard" class="nav-item <%= locals.title && title.includes('Trang Chủ') ? 'active' : '' %>">
+            <i class="bi bi-speedometer2"></i><span>Trang Chủ</span>
+        </a>
+
+        <!-- Bán vé -->
+        <div class="nav-group">
+            <div class="nav-group-label">Bán Vé Hàng Ngày</div>
+            <a href="/ban-ve/hom-nay" class="nav-item">
+                <i class="bi bi-calendar-check"></i><span>Hôm Nay</span>
+            </a>
+            <a href="/ban-ve/hom-qua" class="nav-item">
+                <i class="bi bi-calendar-minus"></i><span>Hôm Qua</span>
+            </a>
+            <a href="/ban-ve/ngay-mai" class="nav-item">
+                <i class="bi bi-calendar-plus"></i><span>Ngày Mai</span>
+            </a>
+            <a href="/ban-ve/chon-ngay" class="nav-item">
+                <i class="bi bi-calendar-range"></i><span>Chọn Ngày</span>
+            </a>
+        </div>
+
+        <!-- Tay em -->
+        <div class="nav-group">
+            <div class="nav-group-label">Nhân Sự</div>
+            <a href="/tay-em" class="nav-item">
+                <i class="bi bi-people-fill"></i><span>Quản Lý Tay Em</span>
+            </a>
+            <a href="/tay-em/nghi-phep" class="nav-item">
+                <i class="bi bi-calendar-x"></i><span>Nghỉ Phép</span>
+            </a>
+            <a href="/dai-ly" class="nav-item">
+                <i class="bi bi-shop"></i><span>Quản Lý Đại Lý</span>
+            </a>
+        </div>
+
+        <!-- Doanh thu -->
+        <div class="nav-group">
+            <div class="nav-group-label">Thống Kê / Doanh Thu</div>
+            <a href="/doanh-thu/theo-ngay" class="nav-item">
+                <i class="bi bi-bar-chart-fill"></i><span>Theo Ngày</span>
+            </a>
+            <a href="/doanh-thu/theo-thang" class="nav-item">
+                <i class="bi bi-graph-up-arrow"></i><span>Theo Tháng</span>
+            </a>
+            <a href="/doanh-thu/theo-cam" class="nav-item">
+                <i class="bi bi-exclamation-triangle-fill"></i><span>Theo Cắm</span>
+            </a>
+        </div>
+
+        <% if (user && user.role === 'admin') { %>
+        <!-- Cấu hình - Chỉ admin -->
+        <div class="nav-group">
+            <div class="nav-group-label">Cấu Hình Hệ Thống</div>
+            <a href="/cau-hinh/gia-ve" class="nav-item">
+                <i class="bi bi-cash-coin"></i><span>Giá Vé Tiển Hành</span>
+            </a>
+        </div>
+        <% } %>
+    </nav>
+
+    <div class="sidebar-footer">
+        <small class="text-muted">v1.0.0 &copy; 2024</small>
+    </div>
+</div>
